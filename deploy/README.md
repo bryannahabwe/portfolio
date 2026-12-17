@@ -1,14 +1,13 @@
 # Deploying bryan.umbatech.com
 
-The portfolio is live in two places, built from the same `main` branch:
+The portfolio is live in one place, built from the `main` branch:
 
 | Address | Host | How it deploys |
 |---|---|---|
-| https://bryan.umbatech.com (canonical) | cognix server, Docker Swarm stack `bryan-portfolio` | Push `main` to GitLab `cognix2/myportfolio` → `.gitlab-ci.yml` triggers `cognix2/infra`, which runs the Ansible ship |
-| https://bryannahabwe.github.io | GitHub Pages, `gh-pages` branch | Push `main` to GitHub → `.github/workflows/deploy.yml` |
+| https://bryan.umbatech.com | cognix server, Docker Swarm stack `bryan-portfolio` | Push `main` to GitLab `cognix2/myportfolio` → `.gitlab-ci.yml` triggers `cognix2/infra`, which runs the Ansible ship |
 
-Both builds put `https://bryan.umbatech.com` in canonical tags, the sitemap and structured
-data, so search engines treat the github.io copy as a duplicate. Push `main` to both remotes.
+The old GitHub Pages copy (bryannahabwe.github.io) is retired. GitHub still hosts the source and
+runs a build check on it, so push `main` to both remotes.
 
 The server side (stack, nginx site, certificate, health check) is defined in the infra repo:
 `systems/bryan-portfolio.yml` in `cognix2/infra`. This repo only provides the `Dockerfile` and

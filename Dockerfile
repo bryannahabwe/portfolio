@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Static Astro build served by nginx. Used by the cognix server deploy
-# (bryan.umbatech.com); GitHub Pages builds separately via .github/workflows/deploy.yml.
+# (bryan.umbatech.com).
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

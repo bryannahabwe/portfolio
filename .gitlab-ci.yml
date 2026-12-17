@@ -1,5 +1,5 @@
-# Portfolio (bryan.umbatech.com) on GitLab. GitHub (bryannahabwe.github.io) deploys separately
-# via .github/workflows/deploy.yml.
+# Portfolio (bryan.umbatech.com) on GitLab. This is the only deploy; GitHub just runs a
+# build check (.github/workflows/build.yml).
 #
 #  check  → astro check + build + internal link check on every push and merge request
 #  deploy → on main: triggers the cognix2/infra pipeline, which ships this site with Ansible

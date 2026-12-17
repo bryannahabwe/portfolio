@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// Canonical URL. Served at bryan.umbatech.com (cognix server) and mirrored at bryannahabwe.github.io (GitHub Pages).
+// Canonical URL. Served from the cognix server.
 export default defineConfig({
   site: "https://bryan.umbatech.com",
   trailingSlash: "always",

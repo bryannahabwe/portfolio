@@ -8,8 +8,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check:links": "node scripts/check-links.mjs",
-    "deploy": "npm run build && gh-pages -d dist -b gh-pages -t"
+    "check:links": "node scripts/check-links.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -23,8 +22,5 @@
     "astro": "5.18.2",
     "simple-icons": "15.22.0",
     "typescript": "5.9.3"
-  },
-  "devDependencies": {
-    "gh-pages": "6.3.0"
   }
 }

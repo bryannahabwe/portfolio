@@ -3,8 +3,6 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import Contact from "../components/Contact.astro";
 import { profile, profiles } from "../data/profile";
-import portrait from "../assets/portrait.jpg";
-import { getImage } from "astro:assets";
 import interTightLatin from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
 
 interface Props {
@@ -24,8 +22,7 @@ const {
 
 const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.role} | Java, Spring Boot & Payments`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = await getImage({ src: portrait, width: 600, format: "jpg" });
-const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+const ogImageUrl = new URL(profile.headshot.path, Astro.site).href;
 
 const person = {
   "@type": "Person",
@@ -38,7 +35,15 @@ const person = {
   jobTitle: profile.role,
   description: profile.summary,
   url: `${profile.site}/`,
-  image: ogImageUrl,
+  image: {
+    "@type": "ImageObject",
+    "@id": `${profile.site}/#headshot`,
+    url: ogImageUrl,
+    contentUrl: ogImageUrl,
+    width: profile.headshot.size,
+    height: profile.headshot.size,
+    caption: profile.name,
+  },
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Kampala", addressCountry: "UG" },
   worksFor: [
@@ -100,6 +105,8 @@ const graph = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(profile.headshot.size)} />
+    <meta property="og:image:height" content={String(profile.headshot.size)} />
     <meta property="og:image:alt" content={`Portrait of ${profile.name}`} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@nahabwebryn" />

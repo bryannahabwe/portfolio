@@ -15,7 +15,15 @@ export const profile = {
   company: { name: "Umba Technologies", url: "https://umbatech.com/", id: "https://umbatech.com/#organization", title: "Co-founder & CTO" },
   email: "nahabwebrian24@gmail.com",
   site: "https://bryan.umbatech.com",
-  /** Google Search Console "HTML tag" verification code (the content="…" value). Empty = no tag. */
+  /**
+   * Square headshot in public/, used for structured data and share cards. The URL is deliberately
+   * unhashed so it never changes; upload this same file to LinkedIn, GitHub, X and Gravatar.
+   */
+  headshot: { path: "/nahabwe-brian.jpg", size: 853 },
+  /**
+   * Google Search Console "HTML tag" verification code (the content="…" value). Empty = no tag.
+   * The site is set up for file verification instead: public/google1a93263fb353f8d6.html.
+   */
   googleSiteVerification: "",
   /**
    * Canonical one-line bio. Keep identical to the GitHub and LinkedIn bios so

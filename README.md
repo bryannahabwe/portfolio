@@ -33,7 +33,7 @@ Tokens (colour, type scale, spacing, motion) are defined once in `src/styles/tok
 
 `main` is pushed to two remotes: GitHub (`bryannahabwe/bryannahabwe.github.io`) and GitLab (`cognix2/myportfolio`).
 
-- **bryan.umbatech.com:** pushing to GitLab `main` runs `.gitlab-ci.yml` — build, link check, then it triggers the `cognix2/infra` pipeline, which ships the site to Docker Swarm with Ansible. Setup and manual deploys: `deploy/README.md`.
+- **bryan.umbatech.com:** pushing to GitLab `main` runs `.gitlab-ci.yml` — build, link check, then it builds the Docker image and rolls the live Docker Swarm service onto it. Setup and manual deploys: `deploy/README.md`.
 - **GitHub:** pushing to `main` or opening a pull request runs `.github/workflows/build.yml` — build and link check only. The old GitHub Pages copy at bryannahabwe.github.io is retired; nothing publishes there.
 
 `public/service-worker.js` intentionally unregisters the service worker left by the previous Create React App site so returning visitors don't see a cached old build.

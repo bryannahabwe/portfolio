@@ -1,16 +1,18 @@
 # Portfolio (bryan.umbatech.com) on GitLab. This is the only deploy; GitHub just runs a
 # build check (.github/workflows/build.yml).
 #
-#  check  → astro check + build + internal link check on every push and merge request
-#  deploy → on main: triggers the cognix2/infra pipeline, which ships this site with Ansible
-#           (ansible-playbook playbooks/ship.yml -e system=bryan-portfolio): builds the image from
-#           this repo's main, rolls the Docker Swarm service with no downtime, checks HTTPS.
-#           This job passes or fails with that pipeline.
+#  check       → astro check + build + internal link check on every push and merge request
+#  build-image → on main: builds the Docker image and stores it in this project's registry,
+#                tagged with the commit's first 10 characters
+#  deploy      → on main: rolls the Swarm service bryan-portfolio_web onto that image, with no
+#                downtime (Swarm goes back to the old image if the new one is unhealthy), then
+#                checks https://bryan.umbatech.com
 #
-# Setup and manual deploys: deploy/README.md.
+# CI/CD variables: SERVER_IP and SERVER_SSH_KEY (base64). More: deploy/README.md.
 
 stages:
   - check
+  - image
   - deploy
 
 check:
@@ -28,17 +30,43 @@ check:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
 
+build-image:
+  stage: image
+  image: docker:27
+  services:
+    - name: docker:27-dind
+      alias: docker
+  needs: [check]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - for i in $(seq 30); do docker info >/dev/null 2>&1 && break; sleep 1; done
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+  script:
+    - IMAGE="$CI_REGISTRY_IMAGE:$(echo "$CI_COMMIT_SHA" | cut -c1-10)"
+    - docker build -t "$IMAGE" .
+    - docker push "$IMAGE"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
 deploy:
   stage: deploy
-  needs: [check]
-  trigger:
-    project: cognix2/infra
-    branch: main
-    strategy: depend
-  variables:
-    SYSTEM: bryan-portfolio
-    UPSTREAM_PROJECT: $CI_PROJECT_PATH
-  inherit:
-    variables: false
+  image: alpine:latest
+  needs: [build-image]
+  resource_group: production   # never run two deploys at once
+  environment:
+    name: production
+    url: https://bryan.umbatech.com
+  before_script:
+    - apk add --no-cache openssh-client curl
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - echo "$SERVER_SSH_KEY" | base64 -d > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts
+  script:
+    - IMAGE="$CI_REGISTRY_IMAGE:$(echo "$CI_COMMIT_SHA" | cut -c1-10)"
+    - ssh root@"$SERVER_IP" sh -s -- "$IMAGE" < deploy/remote-deploy.sh
+    - curl -fsS --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null https://bryan.umbatech.com/robots.txt
   rules:
     - if: $CI_COMMIT_BRANCH == "main"

@@ -2,6 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { orderedProjects, personalProjects } from "../../data/projects";
 import { profile } from "../../data/profile";
+import { Image } from "astro:assets";
+import rental from "../../assets/project-rental.jpg";
+import sacco from "../../assets/project-sacco.jpg";
+import loans from "../../assets/project-loans.jpg";
 import Icon from "../../components/Icon.astro";
 import * as article from "../insights/keycloak-style-provider-spi.md";
 
@@ -16,6 +20,7 @@ const schema = [
     author: { "@id": `${profile.site}/#person` },
   },
 ];
+const shots = { rental, sacco, loans };
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
@@ -26,8 +31,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <span class="mono sec-idx">Case studies</span>
       <h1>Systems I've designed and <span class="serif">shipped.</span></h1>
       <p class="lede">
-        Each case study covers the problem, the constraints, the architecture, the decisions and the
-        alternatives I rejected, and verified outcomes. Confidential details are left out.
+        Each case study starts with the results, then covers the problem, the constraints, the
+        architecture, and the decisions and alternatives I rejected. Confidential details are left out.
       </p>
     </div>
   </section>
@@ -57,9 +62,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <ul class="products" role="list">
         {personalProjects.map((p) => (
           <li class="product">
-            <div class="product-head">
-              <h3>{p.name}</h3>
-            </div>
+            <Image class="product-shot" src={shots[p.shot]} widths={[480, 800, 1200]} sizes="(min-width: 900px) 380px, 90vw" alt={`Home page of the public ${p.name} demo`} />
+            <h3>{p.name}</h3>
             <p class="sub">{p.tagline} · {p.role}</p>
             <ul class="checks one-col">{p.points.map((pt) => <li>{pt}</li>)}</ul>
             <div class="tags">{p.stack.map((s) => <span class="tag">{s}</span>)}</div>

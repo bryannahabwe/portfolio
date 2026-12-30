@@ -20,6 +20,13 @@ export interface Decision {
   why: string;
 }
 
+/** The simple diagram on each case study, in words a non-engineer can follow. */
+export interface Picture {
+  from: string[];
+  main: { title: string; note: string };
+  to: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -36,6 +43,7 @@ export interface Project {
   decisions: Decision[];
   implementation: string[];
   outcomes: string[];
+  picture: Picture;
   /** Optional verified figure shown above the case study (must be on the CV). */
   headline?: { figure: string; text: string };
 }
@@ -106,8 +114,12 @@ export const projects: Project[] = [
       "Kept customer details out of the logs.",
       "Set up k6 scenarios against WireMock stubs with a p99 latency threshold to exercise the client under load.",
     ],
+    picture: {
+      from: ["Deposits", "Withdrawals"],
+      main: { title: "Payment gateway", note: "Rejects duplicates and contains slow providers" },
+      to: ["Provider's new platform", "Previous platform as fallback"],
+    },
     outcomes: [
-      "More than 90% of client deposits now arrive through the MTN and Airtel mobile-money integrations.",
       "Production traffic moved onto the provider's new platform, with the previous platform retained as a fallback.",
       "Callback events are published on the existing topics with identical payloads, so no downstream service had to change.",
       "A slow provider can only use a limited share of capacity, for one tenant and product.",
@@ -174,6 +186,11 @@ export const projects: Project[] = [
       "Added Resilience4j breakers, bulkheads and rate limiters; credentials from a secret manager via External Secrets.",
       "Shipped Grafana golden-signal dashboards and alert rules alongside the service.",
     ],
+    picture: {
+      from: ["Staff console"],
+      main: { title: "A switch for each endpoint", note: "Can be flipped back at any time" },
+      to: ["New service", "Old system"],
+    },
     outcomes: [
       "Endpoints move in reversible slices behind per-endpoint switches instead of a single cutover.",
       "Event-contract tests turn any divergence from legacy behaviour into a failing build instead of a production surprise.",
@@ -232,6 +249,11 @@ export const projects: Project[] = [
       "Handled KYC-lookup failures explicitly so onboarding degrades rather than fails.",
       "Integration-tested against real Kafka, MySQL and Redis with Testcontainers.",
     ],
+    picture: {
+      from: ["MTN phones", "Airtel phones"],
+      main: { title: "USSD menus", note: "Each step answers in under 500 ms" },
+      to: ["Open an account", "Set a goal", "Save automatically"],
+    },
     outcomes: [
       "Responses under 500 ms per menu step.",
       "Monthly visitors grew from 50,000 to over 200,000.",
@@ -289,6 +311,11 @@ export const projects: Project[] = [
       "Implemented six channel adapters behind the SPI.",
       "Verified RLS policies and partitioning against real PostgreSQL with Testcontainers.",
     ],
+    picture: {
+      from: ["Any product or service"],
+      main: { title: "One messaging service", note: "Keeps each customer's data separate" },
+      to: ["SMS", "Email", "WhatsApp", "Push"],
+    },
     outcomes: [
       "Tenant isolation is guaranteed by the database and verified by integration tests.",
       "New channels and providers are added as adapters without changes to the core engine.",
@@ -338,6 +365,11 @@ export const projects: Project[] = [
       "Added indexes through versioned migrations to speed up important lookups.",
       "Built Kafka consumers that provision users from the authentication service.",
     ],
+    picture: {
+      from: ["Staff sign-in", "USSD", "Newer services"],
+      main: { title: "Core investment platform", note: "Upgraded while in daily use" },
+      to: ["Accounts", "Deposits", "Withdrawals"],
+    },
     outcomes: [
       "The platform moved to event-driven integration with newer services while staying in daily use.",
       "Staff sign-in moved onto the shared identity provider.",
@@ -398,6 +430,11 @@ export const projects: Project[] = [
       "JUnit 5 and Mockito suites kept above the 80% coverage gate.",
       "Metabase dashboards for product and finance teams to answer their own reporting questions.",
     ],
+    picture: {
+      from: ["Banks", "Mobile networks"],
+      main: { title: "Payment services", note: "Connected through events" },
+      to: ["Direct debits", "Merchant collections", "Settlement reports"],
+    },
     outcomes: [
       "Deployment time cut from about an hour to 15 minutes.",
       "Coverage held above 80% as enforced by the SonarQube gate.",
@@ -455,6 +492,11 @@ export const projects: Project[] = [
       "Accreditation flow with QR-coded passes used for entry at the gate.",
       "Continuous re-planning as requirements changed, without moving the delivery date.",
     ],
+    picture: {
+      from: ["Programme and speakers", "Registration"],
+      main: { title: "QR-coded pass", note: "One for each accredited attendee" },
+      to: ["Scanned at the gate"],
+    },
     outcomes: [
       "Delivered within two months, ahead of the event.",
       "The platform ran both days of the event.",
@@ -466,6 +508,7 @@ export const projects: Project[] = [
 export const personalProjects = [
   {
     name: "RentFlow",
+    shot: "rental",
     tagline: "Multi-tenant rental management",
     role: "Designed and built by me",
     points: [
@@ -477,6 +520,7 @@ export const personalProjects = [
   },
   {
     name: "SACCO system",
+    shot: "sacco",
     tagline: "Core savings & credit system",
     role: "Project lead and sole backend engineer",
     points: [
@@ -485,6 +529,17 @@ export const personalProjects = [
       "On AWS: ECR, EC2 behind an Application Load Balancer, RDS PostgreSQL and CloudWatch logs.",
     ],
     stack: ["Java", "Spring Boot", "PostgreSQL", "JWT/RBAC", "AWS"],
+  },
+  {
+    name: "LoanFlow",
+    shot: "loans",
+    tagline: "Loan management for lenders",
+    role: "Designed and built by me",
+    points: [
+      "Covers clients, applications, disbursements, repayments, penalties and accounting.",
+      "Shows what is lent out, what has been repaid and what is overdue.",
+    ],
+    stack: ["Spring Boot", "Next.js", "Docker Swarm"],
   },
 ] as const;
 

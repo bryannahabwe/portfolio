@@ -1,0 +1,16 @@
+---
+/** Plain-language picture of a system: what comes in, what I built, what comes out. */
+import type { Picture } from "../data/projects";
+interface Props {
+  picture: Picture;
+}
+const { from, main, to } = Astro.props.picture;
+---
+
+<figure class="dia" aria-label="How it fits together">
+  <ul class="dia-col" role="list">{from.map((n) => <li class="dia-node">{n}</li>)}</ul>
+  <span class="dia-line" aria-hidden="true"></span>
+  <div class="dia-main"><b>{main.title}</b><span>{main.note}</span></div>
+  <span class="dia-line" aria-hidden="true"></span>
+  <ul class="dia-col" role="list">{to.map((n) => <li class="dia-node">{n}</li>)}</ul>
+</figure>

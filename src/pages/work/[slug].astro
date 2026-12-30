@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Diagram from "../../components/Diagram.astro";
 import Icon from "../../components/Icon.astro";
 import { orderedProjects, type Project } from "../../data/projects";
 import { profile } from "../../data/profile";
@@ -19,12 +20,12 @@ const { project, next } = Astro.props;
 const url = new URL(`/work/${project.slug}/`, Astro.site).href;
 
 const toc = [
+  { id: "results", label: "Results" },
   { id: "what-i-did", label: "What I did" },
   { id: "problem", label: "Problem" },
   { id: "constraints", label: "Constraints" },
   { id: "architecture", label: "Architecture" },
   { id: "decisions", label: "Decisions" },
-  { id: "outcomes", label: "Outcomes" },
 ];
 
 const schema = [
@@ -73,23 +74,28 @@ const shortTitle = project.flowTitle;
           {toc.map((t) => <a href={`#${t.id}`} data-toc>{t.label}</a>)}
         </nav>
         <div class="cs-article">
-          {project.headline && (
-            <div class="cs-outcome"><b>{project.headline.figure}</b><span>{project.headline.text}</span></div>
-          )}
+          <section id="results" aria-labelledby="h-results">
+            <h2 id="h-results"><span class="mono sec-idx">01</span> Results</h2>
+            {project.headline && (
+              <div class="cs-outcome"><b>{project.headline.figure}</b><span>{project.headline.text}</span></div>
+            )}
+            <ul class="checks one-col">{project.outcomes.map((o) => <li>{o}</li>)}</ul>
+          </section>
+          <Diagram picture={project.picture} />
           <section id="what-i-did" aria-labelledby="h-what-i-did">
-            <h2 id="h-what-i-did"><span class="mono sec-idx">01</span> What I did</h2>
+            <h2 id="h-what-i-did"><span class="mono sec-idx">02</span> What I did</h2>
             <ul class="checks one-col">{project.implementation.map((i) => <li>{i}</li>)}</ul>
           </section>
           <section id="problem" aria-labelledby="h-problem">
-            <h2 id="h-problem"><span class="mono sec-idx">02</span> Problem</h2>
+            <h2 id="h-problem"><span class="mono sec-idx">03</span> Problem</h2>
             {project.problem.map((p) => <p>{p}</p>)}
           </section>
           <section id="constraints" aria-labelledby="h-constraints">
-            <h2 id="h-constraints"><span class="mono sec-idx">03</span> Constraints</h2>
+            <h2 id="h-constraints"><span class="mono sec-idx">04</span> Constraints</h2>
             <ul class="checks one-col">{project.constraints.map((c) => <li>{c}</li>)}</ul>
           </section>
           <section id="architecture" aria-labelledby="h-architecture">
-            <h2 id="h-architecture"><span class="mono sec-idx">04</span> Architecture</h2>
+            <h2 id="h-architecture"><span class="mono sec-idx">05</span> Architecture</h2>
             <figure class="cs-flow">
               <figcaption class="label">{shortTitle}</figcaption>
               <ol role="list" style="display:flex;flex-direction:column;gap:.5rem">
@@ -100,7 +106,7 @@ const shortTitle = project.flowTitle;
             </figure>
           </section>
           <section id="decisions" aria-labelledby="h-decisions">
-            <h2 id="h-decisions"><span class="mono sec-idx">05</span> Decisions</h2>
+            <h2 id="h-decisions"><span class="mono sec-idx">06</span> Decisions</h2>
             {project.decisions.map((d) => (
               <div class="decision">
                 <h3>{d.title}</h3>
@@ -112,14 +118,10 @@ const shortTitle = project.flowTitle;
               </div>
             ))}
           </section>
-          <section id="outcomes" aria-labelledby="h-outcomes">
-            <h2 id="h-outcomes"><span class="mono sec-idx">06</span> Outcomes</h2>
-            <ul class="checks one-col">{project.outcomes.map((o) => <li>{o}</li>)}</ul>
-            <p class="cs-note">
-              Outcomes are limited to what I can verify and share. Internal names, partners,
-              infrastructure details and production data are deliberately omitted.
-            </p>
-          </section>
+          <p class="cs-note">
+            I only list results I can verify and share. Internal names, partners, infrastructure
+            details and production data are left out.
+          </p>
         </div>
       </div>
     </div>

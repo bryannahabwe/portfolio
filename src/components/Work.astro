@@ -37,14 +37,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <span class="card-link">{c.cta} →{c.external && <span class="sr-only"> (opens in a new tab)</span>}</span>
         </a>
       ))}
-      <a class="card card-yours" href="#contact">
+      <a class="card card-wide card-yours" href="#contact">
         <span class="label">{pad(workCards.length + 1)} · Your project</span>
         <h3>This space is for yours.</h3>
         <span class="btn">Tell me about it <Icon name="up-right" /></span>
       </a>
     </div>
     <p class="more">
-      There's more: hardening a core investment platform, NGO data collection and UNICEF workflow automation.
+      There's more: moving a staff console off a monolith, hardening a core investment platform, NGO data collection and UNICEF workflow automation.
       <a class="link-u" href="/work/">All case studies</a> · <a class="link-u" href={cvHref} download>Download CV</a>
     </p>
   </div>

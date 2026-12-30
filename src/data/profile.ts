@@ -4,12 +4,11 @@
  */
 export const profile = {
   name: "Nahabwe Brian",
-  role: "Senior Backend Engineer",
+  role: "Backend Engineer",
   currentTitle: "Software Engineer",
   focus: "Java, Spring Boot, Payments, and Financial Systems",
   location: "Kampala, Uganda",
   since: 2017,
-  yearsLabel: "8+ years",
   employer: { name: "XENO Investment", url: "https://myxeno.com/" },
   /** Company he co-founded. @id matches the Organization on umbatech.com so search engines link the two sites. */
   company: { name: "Umba Technologies", url: "https://umbatech.com/", id: "https://umbatech.com/#organization", title: "Co-founder & CTO" },
@@ -29,9 +28,9 @@ export const profile = {
    * Canonical one-line bio. Keep identical to the GitHub and LinkedIn bios so
    * search engines can match the profiles to the same person.
    */
-  bio: "Senior Backend Engineer specializing in Java, Spring Boot, Payments, and Financial Systems based in Kampala, Uganda.",
+  bio: "Backend Engineer specializing in Java, Spring Boot, Payments, and Financial Systems based in Kampala, Uganda.",
   summary:
-    "Senior Backend Engineer specializing in Java, Spring Boot, Payments, and Financial Systems based in Kampala, Uganda. 8+ years building mobile-money integrations, investment and savings platforms, and multi-tenant SaaS.",
+    "Backend Engineer specializing in Java, Spring Boot, Payments, and Financial Systems based in Kampala, Uganda. 9 years building mobile-money integrations, investment and savings platforms, and multi-tenant SaaS.",
   languages: ["English", "Runyankole", "Luganda"],
 } as const;
 

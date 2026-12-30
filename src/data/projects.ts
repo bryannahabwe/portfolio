@@ -6,6 +6,7 @@
  *  - No internal codenames, hostnames, partner names, credentials or
  *    production metrics. Outcomes are stated qualitatively unless the number
  *    is both verified and safe to publish.
+ *  - Describe what was built. Leave out internal details of client and employer systems.
  */
 export interface FlowStep {
   label: string;
@@ -46,7 +47,7 @@ export const projects: Project[] = [
     title: "A mobile-money gateway that fails safely",
     kicker: "Payments · Resilience",
     summary:
-      "Rebuilding the service that moves customer deposits and withdrawals through the MTN MoMo Open API, so that a slow or failing provider can no longer take the platform down with it — or lose a payment callback.",
+      "Rebuilding the service that moves customer deposits and withdrawals through the MTN MoMo Open API, so that deposits and withdrawals keep working when a provider is slow or unavailable.",
     context: "XENO Investment",
     period: "2022 — 2026",
     role: "Core engineer on the rebuild and the platform migration",
@@ -54,8 +55,8 @@ export const projects: Project[] = [
     headline: { figure: ">90%", text: "of client deposits now arrive through the MTN and Airtel mobile-money integrations." },
     stack: ["Java 25", "Spring Boot 4.1", "Resilience4j", "Kafka", "Redis", "k6", "WireMock"],
     problem: [
-      "Every deposit and withdrawal in the investment platform ultimately becomes a call to a mobile-money provider. The original client was written for the happy path: no connect or read timeouts, no retry policy, no circuit breaker, and a fresh OAuth token fetched on every single call.",
-      "When the provider slowed down, request threads queued behind it and the slowness spread upstream. When the message broker was briefly unavailable, provider callbacks — the only signal that money had actually moved — could be dropped.",
+      "Every deposit and withdrawal in the investment platform ultimately becomes a call to a mobile-money provider, and any external provider can slow down or go offline.",
+      "The gateway has to contain that, protect the rest of the platform, and keep every callback, because a callback is the signal that money has moved.",
     ],
     constraints: [
       "Money-moving calls must never be duplicated by an automatic retry.",
@@ -67,8 +68,8 @@ export const projects: Project[] = [
     flowTitle: "Request and callback path",
     flow: [
       { label: "Platform request", detail: "Deposit or withdrawal with a unique reference ID; duplicates rejected with 409." },
-      { label: "Token cache", detail: "OAuth tokens cached and refreshed ahead of expiry instead of per call." },
-      { label: "Bulkhead + breaker", detail: "Isolated per tenant × product; 2 s connect, 10 s read budgets." },
+      { label: "Token cache", detail: "OAuth tokens cached and refreshed ahead of expiry." },
+      { label: "Bulkhead + breaker", detail: "Isolated per tenant × product, with explicit timeouts." },
       { label: "Provider API", detail: "New platform primary, legacy platform as fallback." },
       { label: "Callback → outbox", detail: "Callback persisted to a Redis outbox before publishing." },
       { label: "Kafka", detail: "Idempotent producer, acks=all, existing topics and payloads byte-for-byte." },
@@ -104,14 +105,14 @@ export const projects: Project[] = [
       "Rewrote the service from Groovy on Spring Boot 3.3 to Java 25 on Spring Boot 4.1, with the full design captured in a written specification.",
       "Built a provider client with cached tokens, explicit timeouts, Resilience4j breakers and bulkheads, and translation of provider errors into a stable internal error model.",
       "Added a Redis-backed outbox, a scheduled republish job for pending events, and a reconciliation pull for transactions without a final status.",
-      "Removed sensitive values from logs and kept callbacks outside tenant filters so the provider can always reach them.",
+      "Kept customer details out of the logs.",
       "Set up k6 scenarios against WireMock stubs with a p99 latency threshold to exercise the client under load.",
     ],
     outcomes: [
       "More than 90% of client deposits now arrive through the MTN and Airtel mobile-money integrations.",
       "Production traffic moved onto the provider's new platform, with the previous platform retained as a fallback.",
       "Callback events are published on the existing topics with identical payloads, so no downstream service had to change.",
-      "A slow provider now consumes a bounded slice of capacity for one tenant and product instead of the whole service's thread pool.",
+      "A slow provider can only use a limited share of capacity, for one tenant and product.",
     ],
   },
   {
@@ -126,13 +127,13 @@ export const projects: Project[] = [
     status: "In progress",
     stack: ["Java 25", "Spring Boot 4.1", "Keycloak", "MySQL", "Kafka", "Liquibase", "OpenTelemetry", "Angular 22"],
     problem: [
-      "Staff in compliance, operations and client service run the business from an admin console backed by a large Grails monolith. Every change to it carried the risk of the whole system, and the codebase was increasingly hard to secure and observe.",
+      "Staff in compliance, operations and client service run the business from an admin console backed by a large Grails monolith. The goal is a service that is easier to change, test and monitor.",
       "A rewrite was the obvious temptation — and the classic way to stall for a year while the old system keeps changing underneath you.",
     ],
     constraints: [
       "The legacy database is shared and stays shared; schemas cannot fork.",
       "Other services consume the events the monolith emits and must not notice the switch.",
-      "Tables are expected to grow toward a billion rows with hundreds of concurrent staff.",
+      "Large tables, with many staff working at the same time.",
       "Staff access must be revocable immediately, not at token expiry.",
     ],
     flowTitle: "Strangler routing",
@@ -174,13 +175,11 @@ export const projects: Project[] = [
       "Recorded the architecture in 29 ADRs, a written specification and a role matrix before and during the build.",
       "Integrated Keycloak through a shared multi-tenant OAuth2 starter, with staff suspend and restore wired through to identity.",
       "Added Resilience4j breakers, bulkheads and rate limiters; credentials from a secret manager via External Secrets.",
-      "Centralised SQL table references to clear static-analysis security hotspots.",
       "Shipped Grafana golden-signal dashboards and alert rules alongside the service.",
     ],
     outcomes: [
       "Endpoints move in reversible slices behind per-endpoint switches instead of a single cutover.",
       "Event-contract tests turn any divergence from legacy behaviour into a failing build instead of a production surprise.",
-      "In the same console I fixed defects including a currency-unit conversion that overstated one market's deposits, and an identity-path crash triggered by email addresses in URLs.",
     ],
   },
   {
@@ -228,7 +227,7 @@ export const projects: Project[] = [
         title: "Separate partitions per direction",
         choice: "Publish and consume on different Kafka partitions.",
         alternatives: "Shared partitions for both directions.",
-        why: "Resolved a production issue where services consumed messages meant for another network's flow.",
+        why: "Each service reads only the messages meant for its own flow.",
       },
     ],
     implementation: [
@@ -241,7 +240,6 @@ export const projects: Project[] = [
       "Responses under 500 ms per menu step.",
       "Monthly visitors grew from 50,000 to over 200,000.",
       "Customers on both MTN and Airtel can onboard, set goals and save automatically from any phone.",
-      "Cross-network message consumption issues were resolved by separating partitions.",
     ],
   },
   {
@@ -268,7 +266,7 @@ export const projects: Project[] = [
       { label: "Kafka / API", detail: "Products publish a notification request." },
       { label: "Preferences", detail: "Channel selection driven by recipient preferences." },
       { label: "Provider SPI", detail: "Adapter chosen per tenant, channel and market." },
-      { label: "Adapters", detail: "Africa's Talking, Mailgun, Twilio, WhatsApp, FCM, Infobip." },
+      { label: "Adapters", detail: "One adapter per provider, for SMS, email, WhatsApp and push." },
       { label: "PostgreSQL + RLS", detail: "Forced row-level security; partitioned delivery records." },
     ],
     decisions: [
@@ -306,56 +304,50 @@ export const projects: Project[] = [
     title: "Hardening the core investment platform",
     kicker: "Security · Reliability",
     summary:
-      "Years of steady work on the Grails system at the heart of the business: upgrading it, securing it, and fixing the failure modes that only show up in production.",
+      "Years of steady work on the Grails system at the heart of the business: upgrading it, strengthening it and connecting it to newer services while it stays in daily use.",
     context: "XENO Investment",
     period: "2022 — 2026",
     role: "Long-term maintainer and contributor across two major framework versions",
     status: "In production",
-    stack: ["Groovy", "Grails 4 → 6", "MySQL 8", "Kafka", "RabbitMQ", "Keycloak", "Kubernetes", "Helm"],
+    stack: ["Groovy", "Grails", "MySQL", "Kafka", "RabbitMQ", "Keycloak", "Kubernetes", "Helm"],
     problem: [
       "The core platform holds client accounts, goals, deposits and withdrawals. It predates most of the surrounding services and has to keep running while everything around it changes — new identity provider, new event streams, new channels.",
     ],
     constraints: [
-      "Zero tolerance for errors in withdrawal and account-ownership logic.",
+      "Withdrawals and account ownership leave no room for error.",
       "Changes must coexist with newer services consuming and producing the same events.",
     ],
     flowTitle: "Where the work landed",
     flow: [
-      { label: "Withdrawals", detail: "Verification codes bound to the account owner; bounded code generation." },
-      { label: "Identity", detail: "Existing staff linked to Keycloak identities." },
-      { label: "Events", detail: "Consumer groups and partition rebalancing fixed; no self-consumption." },
-      { label: "Database", detail: "Targeted indexes for queries that timed out in production." },
-      { label: "Channels", detail: "USSD APIs, PIN reset, referrals and the new provider contract." },
+      { label: "Withdrawals", detail: "Verification steps in the withdrawal journey." },
+      { label: "Identity", detail: "Staff accounts linked to Keycloak identities." },
+      { label: "Events", detail: "Kafka integration with the newer services." },
+      { label: "Database", detail: "Indexes for the busiest queries." },
+      { label: "Channels", detail: "APIs behind USSD and referrals." },
     ],
     decisions: [
       {
-        title: "Bind verification to the owner",
-        choice: "Withdrawal codes are validated against the account owner who requested them.",
-        alternatives: "Validate the code alone.",
-        why: "Closed a path where a valid code belonging to someone else could confirm a withdrawal.",
+        title: "Provision users from events",
+        choice: "Create client, staff and partner users from events sent by the authentication service.",
+        alternatives: "Maintain separate user records by hand in each system.",
+        why: "Identity is managed in one place and the platform follows it.",
       },
       {
-        title: "Bounded code generation",
-        choice: "Draw verification codes from a bounded pool with an explicit exhaustion path.",
-        alternatives: "Random generation until an unused code appears.",
-        why: "Unbounded generation loops forever once the code space is exhausted.",
-      },
-      {
-        title: "Ignore your own events",
-        choice: "Consumers skip messages the platform itself published.",
-        alternatives: "Process every message on the topic.",
-        why: "Prevents feedback loops once the monolith both produces and consumes shared topics.",
+        title: "Versioned database changes",
+        choice: "Ship index changes as versioned migrations.",
+        alternatives: "Apply changes to each database by hand.",
+        why: "Every environment gets the same change, and each one can be reviewed.",
       },
     ],
     implementation: [
-      "Worked across both the Grails 4 and Grails 6 generations of the platform, including Kubernetes deployment and service-discovery configuration.",
-      "Added indexes through versioned migrations for lookups that were timing out.",
-      "Built Kafka consumers that provision client, staff and partner users from the authentication service.",
+      "Worked across two major framework versions of the platform, including Kubernetes deployment and configuration.",
+      "Added indexes through versioned migrations to speed up important lookups.",
+      "Built Kafka consumers that provision users from the authentication service.",
     ],
     outcomes: [
-      "Two withdrawal-verification flaws closed: code ownership and code-space exhaustion.",
-      "Production query timeouts resolved with targeted indexes.",
-      "Kafka rebalancing and self-consumption issues fixed as the platform moved to event-driven integration.",
+      "The platform moved to event-driven integration with newer services while staying in daily use.",
+      "Staff sign-in moved onto the shared identity provider.",
+      "Faster lookups through targeted indexes.",
     ],
   },
   {
@@ -541,7 +533,7 @@ export const workCards: WorkCard[] = [
     meta: "In production",
     status: "live",
     title: "XENO — payments that fail safely",
-    text: "The service behind deposits and withdrawals through MTN and Airtel mobile money — now the route for more than 90% of client deposits. Rebuilt so a slow provider can't take the platform down or lose a callback.",
+    text: "The service behind deposits and withdrawals through MTN and Airtel mobile money — now the route for more than 90% of client deposits. Rebuilt to keep working when a provider is slow or unavailable.",
     tags: ["Payments", "Java 25", "Spring Boot 4.1", "Kafka"],
     href: "/work/mobile-money-gateway/",
     cta: "Read the case study",
@@ -584,16 +576,6 @@ export const workCards: WorkCard[] = [
     cta: "Try the live demo",
     external: true,
     shot: "umba",
-  },
-  {
-    label: "Legacy migration",
-    meta: "In progress",
-    status: "running",
-    title: "Off a monolith, one endpoint at a time",
-    text: "Moving a staff console from Grails to Spring Boot 4 behind per-endpoint switches — reversible slices instead of a big-bang cutover, recorded in 29 ADRs.",
-    tags: ["Strangler pattern", "Keycloak", "MySQL"],
-    href: "/work/strangler-migration/",
-    cta: "Read the case study",
   },
   {
     label: "Notifications",

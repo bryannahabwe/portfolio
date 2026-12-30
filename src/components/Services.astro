@@ -1,14 +1,6 @@
 ---
 const services = [
   {
-    title: "Payment integrations",
-    sub: "Take money in and pay it out — safely, on every network.",
-    text: "Mobile money, bank APIs, direct debits and merchant collections. I build payment flows that never charge twice, never lose a callback, and keep working when a provider slows down.",
-    checks: ["MTN & Airtel mobile-money APIs", "Bank transfers & direct debits", "Idempotency, retries & reconciliation", "Settlement and fee reporting"],
-    tags: ["Spring Boot", "Kafka", "Resilience4j", "Redis"],
-    art: "flow",
-  },
-  {
     title: "Backend platforms & APIs",
     sub: "The core your apps, partners and staff run on.",
     text: "From an investing platform to a multi-tenant SaaS product: clean APIs, secure sign-in with roles, event-driven services, and architecture written down so your team can keep growing it.",
@@ -23,6 +15,14 @@ const services = [
     checks: ["CI/CD with tests & quality gates", "Docker, Kubernetes, GKE & Cloud Run", "Rolling deploys with automatic rollback", "Prometheus & Grafana dashboards and alerts"],
     tags: ["GitLab CI", "Docker Swarm", "Kubernetes", "Grafana"],
     art: "pipeline",
+  },
+  {
+    title: "Payment integrations",
+    sub: "Take money in and pay it out — safely, on every network.",
+    text: "Mobile money, bank APIs, direct debits and merchant collections. I build payment flows that never charge twice, never lose a callback, and keep working when a provider slows down.",
+    checks: ["MTN & Airtel mobile-money APIs", "Bank transfers & direct debits", "Idempotency, retries & reconciliation", "Settlement and fee reporting"],
+    tags: ["Spring Boot", "Kafka", "Resilience4j", "Redis"],
+    art: "flow",
   },
 ] as const;
 const bars = [40, 55, 35, 70, 50, 62, 45, 80, 58, 66, 48, 74];

@@ -25,7 +25,6 @@ const services = [
     art: "flow",
   },
 ] as const;
-const bars = [40, 55, 35, 70, 50, 62, 45, 80, 58, 66, 48, 74];
 ---
 
 <section class="sec tone-light" id="services">
@@ -70,8 +69,11 @@ Authorization: Bearer eyJhbGciOi…
             <div class="pipeline">
               <span class="mono muted">pipeline · main</span>
               <div class="stages"><span class="st ok">build ✓</span><span class="st ok">test ✓</span><span class="st ok">sonar ✓</span><span class="st run">deploy ●</span></div>
-              <div class="pl-stat"><b>60 → 15</b><span>minutes per deploy after I rebuilt the pipeline</span></div>
-              <div class="bars">{bars.map((h) => <i style={`height:${h}%`} />)}</div>
+              <div class="pl-stat"><b>1 hour → 15 min</b><span>to release a new version, after I automated the steps for one team</span></div>
+              <div class="ba">
+                <span>Before</span><i style="width:100%" />
+                <span>After</span><i class="now" style="width:25%" />
+              </div>
             </div>
           )}
         </div>

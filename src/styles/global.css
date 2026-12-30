@@ -215,9 +215,9 @@ main:focus { outline: none; }
 .st.run { color: var(--accent-text); background: var(--accent-soft); }
 .pl-stat b { display: block; font: 600 2.25rem/1 var(--f-display); letter-spacing: -0.03em; margin-bottom: 0.35rem; }
 .pl-stat span { font-size: 0.8125rem; color: var(--ink-2); }
-.bars { display: flex; align-items: flex-end; gap: 5px; height: 64px; }
-.bars i { flex: 1; background: color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 3px 3px 0 0; }
-.bars i:last-child { background: var(--accent); }
+.ba { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.5rem 0.75rem; font-size: 0.8125rem; color: var(--ink-2); }
+.ba i { height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.ba .now { background: var(--accent); }
 
 /* ───────────── work cards ───────────── */
 .cards { display: grid; gap: 1.25rem; }

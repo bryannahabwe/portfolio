@@ -52,7 +52,7 @@ const stats = [
         {stats.map((s) => <div class="metric"><b>{s.figure}</b><span>{s.text}</span></div>)}
       </div>
       <dl class="facts">
-        <div><dt>Now</dt><dd>Backend Engineer at a fintech company</dd></div>
+        <div><dt>Now</dt><dd>Backend Engineer at {profile.employer.name}</dd></div>
         <div><dt>Based in</dt><dd>{profile.location}</dd></div>
         <div><dt>Education</dt><dd>BSc Software Engineering, Makerere University</dd></div>
         <div><dt>Languages</dt><dd>{profile.languages.join(", ")}</dd></div>

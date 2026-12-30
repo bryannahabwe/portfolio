@@ -18,6 +18,9 @@ menuButton?.addEventListener("click", () => setMenu(menuButton.getAttribute("ari
 menu?.addEventListener("click", (e) => {
   if ((e.target as HTMLElement).closest("a")) setMenu(false);
 });
+document.addEventListener("click", (e) => {
+  if (menu && !menu.hidden && !(e.target as HTMLElement).closest(".s-head")) setMenu(false);
+});
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
     setMenu(false);

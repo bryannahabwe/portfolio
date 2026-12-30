@@ -6,7 +6,7 @@
  *  - No internal codenames, hostnames, partner names, credentials or
  *    production metrics. Outcomes are stated qualitatively unless the number
  *    is both verified and safe to publish.
- *  - Describe what was built. Leave out internal details of client and employer systems.
+ *  - Describe what was built. Leave out client names and internal details of their systems.
  */
 export interface FlowStep {
   label: string;
@@ -25,7 +25,6 @@ export interface Project {
   title: string;
   kicker: string;
   summary: string;
-  context: string;
   period: string;
   role: string;
   status: string;
@@ -48,7 +47,6 @@ export const projects: Project[] = [
     kicker: "Payments · Resilience",
     summary:
       "Rebuilding the service that moves customer deposits and withdrawals through the MTN MoMo Open API, so that deposits and withdrawals keep working when a provider is slow or unavailable.",
-    context: "XENO Investment",
     period: "2022 — 2026",
     role: "Core engineer on the rebuild and the platform migration",
     status: "In production",
@@ -121,7 +119,6 @@ export const projects: Project[] = [
     kicker: "Architecture · Migration",
     summary:
       "Replacing the Grails monolith behind the operations console with a Spring Boot 4 service — without a big-bang cutover, without changing the database underneath, and without breaking a single downstream event.",
-    context: "XENO Investment",
     period: "2026 — ongoing",
     role: "Started and drives the service; author of the architecture decision records",
     status: "In progress",
@@ -188,7 +185,6 @@ export const projects: Project[] = [
     kicker: "Channels · Reactive systems",
     summary:
       "The USSD applications that let customers on basic feature phones open accounts, set goals, save automatically and invest — across two mobile networks, with sessions measured in seconds.",
-    context: "XENO Investment",
     period: "2023 — 2026",
     role: "Built the channel; majority contributor across both network integrations",
     status: "In production",
@@ -248,7 +244,6 @@ export const projects: Project[] = [
     kicker: "Multi-tenancy · Platform",
     summary:
       "A shared service for SMS, email, WhatsApp and push, where tenant isolation is enforced by PostgreSQL itself and new providers plug in without touching the core.",
-    context: "XENO Investment",
     period: "2026",
     role: "Designed and built from the first commit",
     status: "Built and tested",
@@ -305,7 +300,6 @@ export const projects: Project[] = [
     kicker: "Security · Reliability",
     summary:
       "Years of steady work on the Grails system at the heart of the business: upgrading it, strengthening it and connecting it to newer services while it stays in daily use.",
-    context: "XENO Investment",
     period: "2022 — 2026",
     role: "Long-term maintainer and contributor across two major framework versions",
     status: "In production",
@@ -356,7 +350,6 @@ export const projects: Project[] = [
     kicker: "Payments · Cloud",
     summary:
       "Event-driven payment services that connect banks and mobile network operators — direct debits, merchant collections, fees and settlement reporting — run on Google Cloud.",
-    context: "Rexial · Contract",
     period: "2024 — 2026",
     role: "Backend engineer across the payment services, CI and cloud deployment",
     status: "In production",
@@ -413,17 +406,16 @@ export const projects: Project[] = [
   },
   {
     slug: "au-innofest-platform",
-    title: "The events platform behind AU INNOFEST '26",
+    title: "A bilingual events and accreditation platform",
     kicker: "Full-stack · Delivery",
     summary:
-      "A bilingual events and accreditation platform for the African Union Innovation Lab — designed, built and shipped by one engineer in two months, ahead of a two-day gathering at the AU headquarters.",
-    context: "AU InnoLab · Consultancy",
+      "I designed, built and shipped the platform on my own in two months: programme, speakers, registration and QR-coded entry, in English and French, for a two-day international event.",
     period: "Aug — Sep 2026",
     role: "Sole developer: design, backend, frontend and deployment",
-    status: "Delivered — event held 29–30 Sep 2026",
+    status: "Delivered",
     stack: ["Java", "Spring Boot", "React", "PostgreSQL", "GCP"],
     problem: [
-      "AU INNOFEST '26 brought delegates from across the continent to Addis Ababa, with three rooms running in parallel and sessions restricted to invited guests. The organisers needed one place for the programme, speakers, logistics and registration — and a way to control entry at the gate.",
+      "The event brought in delegates from many countries, with three rooms running in parallel and sessions restricted to invited guests. The organisers needed one place for the programme, speakers, logistics and registration — and a way to control entry at the gate.",
       "The date was fixed. Requirements kept changing during the engagement.",
     ],
     constraints: [
@@ -465,7 +457,7 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "Delivered within two months, ahead of the event.",
-      "The platform ran AU INNOFEST '26 on 29–30 September 2026 at the African Union headquarters.",
+      "The platform ran both days of the event.",
     ],
   },
 ];
@@ -476,7 +468,7 @@ export const products = [
     name: "RentFlow",
     tagline: "Multi-tenant rental management",
     href: "https://umbatech.com/products/rental-management-system",
-    role: "Built and run at Umba Technologies",
+    role: "Designed, built and run by me",
     points: [
       "Shared-schema multi-tenancy with isolation enforced in the service layer; manages 10+ landlords.",
       "A payment engine that records which month a payment covers separately from when it was paid.",
@@ -485,10 +477,10 @@ export const products = [
     stack: ["Java 25", "Spring Boot 4", "PostgreSQL", "Flyway", "Docker", "Nginx"],
   },
   {
-    name: "Church Billionaire SACCO",
+    name: "SACCO system",
     tagline: "Core savings & credit system",
     href: "https://umbatech.com/products/sacco-management-system",
-    role: "Project lead and sole backend engineer, Umba Technologies",
+    role: "Project lead and sole backend engineer",
     points: [
       "Replaced a spreadsheet process: members, share capital, savings, the loan lifecycle and financial reporting, with audit trails.",
       "Loans checked against share and savings balances, routed through officer and credit committee, with amortisation schedules and arrears flags.",
@@ -532,8 +524,8 @@ export const workCards: WorkCard[] = [
     label: "Mobile-money gateway",
     meta: "In production",
     status: "live",
-    title: "XENO — payments that fail safely",
-    text: "The service behind deposits and withdrawals through MTN and Airtel mobile money — now the route for more than 90% of client deposits. Rebuilt to keep working when a provider is slow or unavailable.",
+    title: "Payments that fail safely",
+    text: "I integrated MTN and Airtel mobile money for deposits and withdrawals, now the route for more than 90% of deposits, then rebuilt the MTN service to keep working when a provider is slow or unavailable.",
     tags: ["Payments", "Java 25", "Spring Boot 4.1", "Kafka"],
     href: "/work/mobile-money-gateway/",
     cta: "Read the case study",
@@ -543,25 +535,25 @@ export const workCards: WorkCard[] = [
     label: "USSD investing",
     meta: "2023 — 2026",
     title: "Investing on any phone",
-    text: "Open an account, set goals and invest from a basic feature phone, across two networks. Under 500 ms responses while monthly visitors grew from 50,000 to over 200,000.",
+    text: "I built the USSD menus that let people open an account, set goals and invest from a basic phone, on two networks. Responses stayed under 500 ms as monthly visitors grew from 50,000 to over 200,000.",
     tags: ["WebFlux", "Reactive Redis", "Kafka"],
     href: "/work/ussd-investing/",
     cta: "Read the case study",
   },
   {
     label: "Bank & MNO payments",
-    meta: "Contract",
-    title: "Rexial — real-time payments",
-    text: "Event-driven services connecting banks and mobile networks for direct debits, merchant collections and settlement reporting, on Google Cloud.",
+    meta: "2024 — 2026",
+    title: "Real-time bank payments",
+    text: "I built event-driven services connecting banks and mobile networks for direct debits, merchant collections and settlement reporting, and cut deployment time from about an hour to 15 minutes.",
     tags: ["Kafka", "GKE", "Cloud Run"],
     href: "/work/payments-platform/",
     cta: "Read the case study",
   },
   {
     label: "Events platform",
-    meta: "Consulting",
-    title: "African Union — AU INNOFEST ’26",
-    text: "Bilingual programme, speakers and QR-coded accreditation for a two-day event at AU headquarters. Designed, built and shipped solo in two months.",
+    meta: "Aug — Sep 2026",
+    title: "Events and QR-code entry",
+    text: "I designed, built and shipped a bilingual events platform on my own in two months: programme, speakers, registration and QR-coded passes scanned at the gate.",
     tags: ["Spring Boot", "React", "GCP"],
     href: "/work/au-innofest-platform/",
     cta: "Read the case study",
@@ -569,8 +561,8 @@ export const workCards: WorkCard[] = [
   {
     label: "Business systems",
     meta: "2026 — now",
-    title: "Umba — SACCO, loans & rentals",
-    text: "Three installable web apps for organisations in East Africa, each with a public self-serve demo, on one shared Spring Boot and React platform.",
+    title: "SACCO, loans & rentals",
+    text: "I built three installable web apps for savings groups, lenders and landlords, on one shared Spring Boot and React platform. Each has a public demo you can try.",
     tags: ["Spring Boot", "Next.js", "Docker Swarm"],
     href: "https://demo-sacco.umbatech.com/",
     cta: "Try the live demo",
@@ -581,7 +573,7 @@ export const workCards: WorkCard[] = [
     label: "Notifications",
     meta: "2026",
     title: "Multi-tenant SMS, email & push",
-    text: "One shared service for every channel, with tenant isolation enforced by PostgreSQL itself and new providers added as drop-in plugins.",
+    text: "I designed and built one shared service for every channel, with tenant isolation enforced by PostgreSQL itself and new providers added as drop-in plugins.",
     tags: ["PostgreSQL RLS", "Kafka", "Testcontainers"],
     href: "/work/notification-platform/",
     cta: "Read the case study",

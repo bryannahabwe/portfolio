@@ -14,7 +14,7 @@ const steps = [
 ];
 const stats = [
   { figure: "9", text: "years building backend and payment systems" },
-  { figure: ">90%", text: "of XENO client deposits through my mobile-money integrations" },
+  { figure: ">90%", text: "of deposits on an investment platform come through my mobile-money integrations" },
   { figure: "200k+", text: "monthly visitors on the USSD channel I built" },
   { figure: "3+", text: "junior developers mentored through code review" },
 ];
@@ -45,7 +45,7 @@ const stats = [
       <h2 class="mono sec-idx" id="about-title">04 — About</h2>
       <p class="about-lead reveal">
         I'm Brian. Since {profile.since} I've built the systems behind deposits, savings and payments in East Africa —
-        mobile-money rails, a USSD investing channel and platforms for the African Union. I care about the parts users
+        mobile-money rails, a USSD investing channel and business platforms. I care about the parts users
         never see: payments that can't double-charge, callbacks that survive outages, and alerts that fire before
         customers notice.
       </p>
@@ -53,8 +53,8 @@ const stats = [
         {stats.map((s) => <div class="metric"><b>{s.figure}</b><span>{s.text}</span></div>)}
       </div>
       <dl class="facts">
-        <div><dt>Now</dt><dd>{profile.company.title}, {profile.company.name}<br />{profile.currentTitle}, {profile.employer.name}</dd></div>
-        <div><dt>Clients</dt><dd>African Union, Rexial, UNICEF Uganda</dd></div>
+        <div><dt>Now</dt><dd>{profile.currentTitle}, fintech<br />{profile.company.title}, software company</dd></div>
+        <div><dt>Based in</dt><dd>{profile.location}</dd></div>
         <div><dt>Education</dt><dd>BSc Software Engineering, Makerere University</dd></div>
         <div><dt>Languages</dt><dd>{profile.languages.join(", ")}</dd></div>
       </dl>

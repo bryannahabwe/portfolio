@@ -19,11 +19,11 @@ const { project, next } = Astro.props;
 const url = new URL(`/work/${project.slug}/`, Astro.site).href;
 
 const toc = [
+  { id: "what-i-did", label: "What I did" },
   { id: "problem", label: "Problem" },
   { id: "constraints", label: "Constraints" },
   { id: "architecture", label: "Architecture" },
   { id: "decisions", label: "Decisions" },
-  { id: "implementation", label: "Implementation" },
   { id: "outcomes", label: "Outcomes" },
 ];
 
@@ -58,7 +58,6 @@ const shortTitle = project.flowTitle;
         <h1>{project.title}</h1>
         <p class="lede">{project.summary}</p>
         <dl class="cs-meta">
-          <div><dt>Client</dt><dd>{project.context}</dd></div>
           <div><dt>Role</dt><dd>{project.role}</dd></div>
           <div><dt>Period</dt><dd>{project.period}</dd></div>
           <div><dt>Status</dt><dd><span class="pill"><span class:list={["dot", { "dot-run": /progress/i.test(project.status) }]} />{project.status}</span></dd></div>
@@ -77,16 +76,20 @@ const shortTitle = project.flowTitle;
           {project.headline && (
             <div class="cs-outcome"><b>{project.headline.figure}</b><span>{project.headline.text}</span></div>
           )}
+          <section id="what-i-did" aria-labelledby="h-what-i-did">
+            <h2 id="h-what-i-did"><span class="mono sec-idx">01</span> What I did</h2>
+            <ul class="checks one-col">{project.implementation.map((i) => <li>{i}</li>)}</ul>
+          </section>
           <section id="problem" aria-labelledby="h-problem">
-            <h2 id="h-problem"><span class="mono sec-idx">01</span> Problem</h2>
+            <h2 id="h-problem"><span class="mono sec-idx">02</span> Problem</h2>
             {project.problem.map((p) => <p>{p}</p>)}
           </section>
           <section id="constraints" aria-labelledby="h-constraints">
-            <h2 id="h-constraints"><span class="mono sec-idx">02</span> Constraints</h2>
+            <h2 id="h-constraints"><span class="mono sec-idx">03</span> Constraints</h2>
             <ul class="checks one-col">{project.constraints.map((c) => <li>{c}</li>)}</ul>
           </section>
           <section id="architecture" aria-labelledby="h-architecture">
-            <h2 id="h-architecture"><span class="mono sec-idx">03</span> Architecture</h2>
+            <h2 id="h-architecture"><span class="mono sec-idx">04</span> Architecture</h2>
             <figure class="cs-flow">
               <figcaption class="label">{shortTitle}</figcaption>
               <ol role="list" style="display:flex;flex-direction:column;gap:.5rem">
@@ -97,7 +100,7 @@ const shortTitle = project.flowTitle;
             </figure>
           </section>
           <section id="decisions" aria-labelledby="h-decisions">
-            <h2 id="h-decisions"><span class="mono sec-idx">04</span> Decisions</h2>
+            <h2 id="h-decisions"><span class="mono sec-idx">05</span> Decisions</h2>
             {project.decisions.map((d) => (
               <div class="decision">
                 <h3>{d.title}</h3>
@@ -108,10 +111,6 @@ const shortTitle = project.flowTitle;
                 </dl>
               </div>
             ))}
-          </section>
-          <section id="implementation" aria-labelledby="h-implementation">
-            <h2 id="h-implementation"><span class="mono sec-idx">05</span> Implementation</h2>
-            <ul class="checks one-col">{project.implementation.map((i) => <li>{i}</li>)}</ul>
           </section>
           <section id="outcomes" aria-labelledby="h-outcomes">
             <h2 id="h-outcomes"><span class="mono sec-idx">06</span> Outcomes</h2>

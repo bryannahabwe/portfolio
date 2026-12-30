@@ -1,10 +1,9 @@
 /**
  * Roles, dates and figures come from the CV (Nov 2026) and commit history.
- * No internal service names, hostnames or credentials.
+ * No company or client names, internal service names, hostnames or credentials.
  */
 export interface Role {
   company: string;
-  url?: string;
   title: string;
   kind?: string;
   period: string;
@@ -16,8 +15,7 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    company: "Umba Technologies",
-    url: "https://umbatech.com/",
+    company: "Business software company",
     title: "Co-founder & Chief Technology Officer",
     kind: "Co-founder",
     period: "2026 — Present",
@@ -32,8 +30,7 @@ export const experience: Role[] = [
     stack: ["Java", "Spring Boot", "PostgreSQL", "React", "Next.js", "Docker Swarm", "Ansible", "Nginx"],
   },
   {
-    company: "XENO Investment",
-    url: "https://myxeno.com/",
+    company: "Digital fund manager",
     title: "Software Engineer",
     period: "Apr 2022 — Present",
     location: "Kampala, Uganda",
@@ -51,7 +48,7 @@ export const experience: Role[] = [
     stack: ["Java 17–25", "Spring Boot", "WebFlux", "Groovy/Grails", "Kafka", "MySQL", "PostgreSQL", "Redis", "Keycloak", "Kubernetes", "Prometheus/Grafana"],
   },
   {
-    company: "Rexial",
+    company: "Payments company",
     title: "Backend Software Engineer",
     kind: "Contract",
     period: "Sep 2024 — Jun 2026",
@@ -68,14 +65,13 @@ export const experience: Role[] = [
     stack: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "GKE", "Cloud Run", "Keycloak", "GitLab CI", "SonarQube"],
   },
   {
-    company: "AU InnoLab",
-    url: "https://innolab.africa/",
+    company: "International organisation",
     title: "Consultant — Events Management Platform",
     kind: "Consultancy",
     period: "Aug — Sep 2026",
     location: "Remote",
     summary:
-      "Sole developer of the platform that ran AU INNOFEST '26 at the African Union headquarters in Addis Ababa.",
+      "Sole developer of the bilingual platform behind a two-day international event.",
     highlights: [
       "Designed and built the whole system — React frontend, Spring Boot backend, PostgreSQL — deployed on GCP and delivered in two months, ahead of the event.",
       "Public programme across three parallel rooms, speaker profiles, travel information and documents, in English and French.",
@@ -84,15 +80,14 @@ export const experience: Role[] = [
     stack: ["Java", "Spring Boot", "React", "PostgreSQL", "GCP"],
   },
   {
-    company: "OMNI-Tech U Ltd",
-    url: "https://omnitech.co.ug/",
+    company: "Software house",
     title: "Software Developer",
     period: "Aug 2017 — Mar 2022",
     location: "Kampala, Uganda",
     summary: "A software house building custom web, mobile and desktop systems for businesses and development organisations.",
     highlights: [
-      "Contributed to an M&E data-collection platform used by NGOs including SNV, DRC and GIZ, with 50+ field staff per organisation replacing paper-based processes.",
-      "Built the backend integration with Camunda for UNICEF Uganda to automate multi-step approval and reporting workflows.",
+      "Contributed to an M&E data-collection platform used by several NGOs, with 50+ field staff per organisation replacing paper-based processes.",
+      "Built the backend integration with Camunda to automate multi-step approval and reporting workflows.",
       "Built custom Odoo modules in Python and Metabase dashboards for multi-project KPI tracking; deployed and maintained Spring Boot services on Linux.",
     ],
     stack: ["Java", "Spring Boot", "Groovy/Grails", "Python", "Odoo", "Camunda", "MySQL", "PostgreSQL"],

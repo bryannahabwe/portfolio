@@ -1,5 +1,5 @@
 ---
-/** "Start a project" band + site footer. Ends every page. */
+/** Contact band + site footer. Ends every page. */
 import { profile, socials } from "../data/profile";
 
 const linkedin = socials.find((s) => s.label === "LinkedIn")!;
@@ -10,10 +10,10 @@ const year = new Date().getFullYear();
 
 <footer class="contact tone-dark" id="contact">
   <div class="wrap">
-    <span class="mono sec-idx">Start a project</span>
-    <h2>Got a system to build? <span class="serif">Let's talk.</span></h2>
+    <span class="mono sec-idx">Get in touch</span>
+    <h2>Want to talk about <span class="serif">backend work?</span></h2>
     <div class="channels">
-      <a class="channel" href={`mailto:${profile.email}`}><span class="label">Email me</span><b>{profile.email}</b><small>Best for a project brief</small></a>
+      <a class="channel" href={`mailto:${profile.email}`}><span class="label">Email me</span><b>{profile.email}</b><small>The best way to reach me</small></a>
       <a class="channel" href={linkedin.href} target="_blank" rel="me noopener"><span class="label">LinkedIn</span><b>in/{linkedin.handle}</b><small>Message me directly</small></a>
       <a class="channel" href={github.href} target="_blank" rel="me noopener"><span class="label">GitHub</span><b>{github.handle}</b><small>See how I write code</small></a>
     </div>

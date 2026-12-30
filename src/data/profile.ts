@@ -10,8 +10,6 @@ export const profile = {
   location: "Kampala, Uganda",
   since: 2017,
   employer: { name: "XENO Investment", url: "https://myxeno.com/" },
-  /** Company he co-founded. @id matches the Organization on umbatech.com so search engines link the two sites. */
-  company: { name: "Umba Technologies", url: "https://umbatech.com/", id: "https://umbatech.com/#organization", title: "Co-founder & CTO" },
   email: "nahabwebrian24@gmail.com",
   site: "https://bryan.umbatech.com",
   /**
@@ -54,9 +52,9 @@ export const socials = [
 ] as const;
 
 export const nav = [
-  { label: "Services", href: "/#services" },
+  { label: "What I do", href: "/#services" },
   { label: "Work", href: "/#work" },
-  { label: "Process", href: "/#process" },
+  { label: "How I work", href: "/#process" },
   { label: "About", href: "/about/" },
 ] as const;
 

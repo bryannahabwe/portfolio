@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import Icon from "./Icon.astro";
 import umbaShot from "../assets/umba-sacco-demo.jpg";
 import { workCards } from "../data/projects";
 import { cvHref } from "../data/profile";
@@ -17,7 +16,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
     <div class="cards">
       {workCards.map((c, i) => (
-        <a class:list={["card", { "card-wide": c.wide }]} href={c.href} {...(c.external ? { target: "_blank", rel: "noopener" } : {})}>
+        <a class:list={["card", { "card-wide": c.wide, "card-feature": c.shot }]} href={c.href} {...(c.external ? { target: "_blank", rel: "noopener" } : {})}>
           <div class="card-top">
             <span class="label">{pad(i + 1)} · {c.label}</span>
             {c.status ? (
@@ -37,11 +36,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <span class="card-link">{c.cta} →{c.external && <span class="sr-only"> (opens in a new tab)</span>}</span>
         </a>
       ))}
-      <a class="card card-wide card-yours" href="#contact">
-        <span class="label">{pad(workCards.length + 1)} · Your project</span>
-        <h3>This space is for yours.</h3>
-        <span class="btn">Tell me about it <Icon name="up-right" /></span>
-      </a>
     </div>
     <p class="more">
       There's more: moving a staff console off a monolith, hardening a core investment platform, field data collection and approval-workflow automation.

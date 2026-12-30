@@ -559,6 +559,15 @@ export const workCards: WorkCard[] = [
     cta: "Read the case study",
   },
   {
+    label: "Notifications",
+    meta: "2026",
+    title: "Multi-tenant SMS, email & push",
+    text: "I designed and built one shared service for every channel, with tenant isolation enforced by PostgreSQL itself and new providers added as drop-in plugins.",
+    tags: ["PostgreSQL RLS", "Kafka", "Testcontainers"],
+    href: "/work/notification-platform/",
+    cta: "Read the case study",
+  },
+  {
     label: "Business systems",
     meta: "2026 — now",
     title: "SACCO, loans & rentals",
@@ -568,14 +577,5 @@ export const workCards: WorkCard[] = [
     cta: "Try the live demo",
     external: true,
     shot: "umba",
-  },
-  {
-    label: "Notifications",
-    meta: "2026",
-    title: "Multi-tenant SMS, email & push",
-    text: "I designed and built one shared service for every channel, with tenant isolation enforced by PostgreSQL itself and new providers added as drop-in plugins.",
-    tags: ["PostgreSQL RLS", "Kafka", "Testcontainers"],
-    href: "/work/notification-platform/",
-    cta: "Read the case study",
   },
 ];

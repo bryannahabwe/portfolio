@@ -21,7 +21,7 @@ const current = (href: string) => (href === "/about/" && path.startsWith("/about
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
     {nav.map((n) => <a href={n.href}>{n.label}</a>)}
     <div class="mnav-cta">
-      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
       <a class="btn btn-ghost" href={cvHref} download>Download CV</a>
     </div>
   </nav>

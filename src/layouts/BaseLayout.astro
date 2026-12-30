@@ -46,10 +46,7 @@ const person = {
   },
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Kampala", addressCountry: "UG" },
-  worksFor: [
-    { "@type": "Organization", name: profile.employer.name, url: profile.employer.url },
-    { "@type": "Organization", "@id": profile.company.id, name: profile.company.name, url: profile.company.url },
-  ],
+  worksFor: { "@type": "Organization", name: profile.employer.name, url: profile.employer.url },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Makerere University" },
   knowsAbout: [
     "Backend engineering", "Java", "Spring Boot", "Groovy", "Grails", "Python", "Apache Kafka",

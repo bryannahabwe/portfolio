@@ -7,10 +7,10 @@ import Icon from "../components/Icon.astro";
 import { profile, cvHref } from "../data/profile";
 
 const steps = [
-  { title: "Talk it through", text: "A short call about what you're building and who it's for. You get scope, timeline and a quote in writing." },
+  { title: "Understand the problem", text: "Who will use it, what can go wrong and what already exists. I ask these questions before I write any code." },
   { title: "Design the system", text: "Architecture, data model and API contract written down first, so changes happen while they're still cheap." },
-  { title: "Build in the open", text: "Weekly demos on a staging link, with tests and CI from day one. You always know what's done." },
-  { title: "Launch & support", text: "Zero-downtime deploys, monitoring and alerts set up properly — and I stay around for fixes and new features." },
+  { title: "Build and test", text: "Automated tests, code review and CI, so problems show up before a release and not after it." },
+  { title: "Release and support", text: "Zero-downtime deploys, with monitoring and alerts in place. Then I stay for the fixes and improvements." },
 ];
 const stats = [
   { figure: "9", text: "years building backend and payment systems" },
@@ -28,15 +28,15 @@ const stats = [
   <section class="sec tone-light tone-sunk" id="process">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><span class="mono sec-idx">03 — Process</span><h2>How we'd work together</h2></div>
-        <p>No disappearing for two months. You see progress every week and always know what's next.</p>
+        <div><span class="mono sec-idx">03 — Process</span><h2>How I work</h2></div>
+        <p>The steps I follow to take a feature from an idea to something people use.</p>
       </div>
       <ol class="rules rules-4" role="list">
         {steps.map((s, i) => (
           <li class="rule"><span class="mono">{String(i + 1).padStart(2, "0")}</span><h3>{s.title}</h3><p>{s.text}</p></li>
         ))}
       </ol>
-      <a class="btn btn-accent" href="#contact" style="margin-top:2.5rem">Book a first call <Icon name="right" /></a>
+      <a class="btn btn-primary" href="#contact" style="margin-top:2.5rem">Get in touch <Icon name="right" /></a>
     </div>
   </section>
 
@@ -52,14 +52,14 @@ const stats = [
         {stats.map((s) => <div class="metric"><b>{s.figure}</b><span>{s.text}</span></div>)}
       </div>
       <dl class="facts">
-        <div><dt>Now</dt><dd>Backend Engineer at {profile.employer.name}</dd></div>
+        <div><dt>Now</dt><dd>Software Engineer at {profile.employer.name}</dd></div>
         <div><dt>Based in</dt><dd>{profile.location}</dd></div>
         <div><dt>Education</dt><dd>BSc Software Engineering, Makerere University</dd></div>
         <div><dt>Languages</dt><dd>{profile.languages.join(", ")}</dd></div>
       </dl>
       <div class="hero-cta">
         <a class="btn btn-primary" href="/about/">More about me <Icon name="right" /></a>
-        <a class="btn btn-ghost" href={cvHref} download>Download full CV <Icon name="download" /></a>
+        <a class="btn btn-ghost" href={cvHref} download>Download CV <Icon name="download" /></a>
       </div>
     </div>
   </section>

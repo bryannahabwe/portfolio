@@ -2,8 +2,8 @@
 const services = [
   {
     title: "Backend platforms & APIs",
-    sub: "The core your apps, partners and staff run on.",
-    text: "From an investing platform to a multi-tenant SaaS product: clean APIs, secure sign-in with roles, event-driven services, and architecture written down so your team can keep growing it.",
+    sub: "The core that apps, partners and staff rely on.",
+    text: "From an investing platform to a multi-tenant SaaS product: clean APIs, secure sign-in with roles, event-driven services, and architecture written down so the team can keep growing it.",
     checks: ["REST APIs & event-driven services", "Multi-tenant SaaS, isolated per customer", "Sign-in, roles & permissions (Keycloak)", "Migrating legacy systems without a big-bang cutover"],
     tags: ["Java 25", "Spring Boot 4", "PostgreSQL", "Keycloak"],
     art: "code",
@@ -30,8 +30,8 @@ const services = [
 <section class="sec tone-light" id="services">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="mono sec-idx">01 — Services</span><h2>What you can hire me for</h2></div>
-      <p>Architecture, code and operations from one engineer, so the system you sign off on is the system that runs in production.</p>
+      <div><span class="mono sec-idx">01 — Expertise</span><h2>What I do</h2></div>
+      <p>I design the system, write the code and look after it once it's live.</p>
     </div>
 
     {services.map((s) => (
@@ -43,7 +43,7 @@ const services = [
           <ul class="checks">{s.checks.map((c) => <li>{c}</li>)}</ul>
           <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
         </div>
-        <div class="svc-art" aria-hidden="true">
+        <div class:list={["svc-art", { "svc-art-extra": s.art !== "pipeline" }]} aria-hidden="true">
           {s.art === "flow" && (
             <div class="mini-flow">
               <div class="flow-step"><span class="n">01</span><div><b>Collect UGX 50,000</b><small>ref 7f3a…c21 · duplicate → 409</small></div><em>idempotent</em></div>
@@ -53,7 +53,7 @@ const services = [
             </div>
           )}
           {s.art === "code" && (
-            <pre class="code mini-code"><span class="c"># tenant resolved from the signed token</span>
+            <pre class="code mini-code"><span class="c"># tenant from the signed token</span>
 <span class="k">GET</span> <span class="t">/api/v1/portfolios/&#123;id&#125;</span>
 Authorization: Bearer eyJhbGciOi…
 
@@ -62,7 +62,7 @@ Authorization: Bearer eyJhbGciOi…
   <span class="t">"tenant"</span>: "acme-sacco",
   <span class="t">"nav"</span>: 1.0842,
   <span class="t">"currency"</span>: "UGX",
-  <span class="t">"updatedAt"</span>: "2026-12-04T09:00:00+03:00"
+  <span class="t">"updatedAt"</span>: "2026-12-04"
 &#125;</pre>
           )}
           {s.art === "pipeline" && (

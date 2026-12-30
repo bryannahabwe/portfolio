@@ -43,7 +43,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "mobile-money-gateway",
-    title: "A mobile-money gateway that fails safely",
+    title: "Payments that fail safely",
     kicker: "Payments · Resilience",
     summary:
       "Rebuilding the service that moves customer deposits and withdrawals through the MTN MoMo Open API, so that deposits and withdrawals keep working when a provider is slow or unavailable.",
@@ -181,7 +181,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ussd-investing",
-    title: "Investing over USSD on any phone",
+    title: "Investing on any phone",
     kicker: "Channels · Reactive systems",
     summary:
       "The USSD applications that let customers on basic feature phones open accounts, set goals, save automatically and invest — across two mobile networks, with sessions measured in seconds.",
@@ -240,7 +240,7 @@ export const projects: Project[] = [
   },
   {
     slug: "notification-platform",
-    title: "A multi-tenant notification platform",
+    title: "Multi-tenant SMS, email & push",
     kicker: "Multi-tenancy · Platform",
     summary:
       "A shared service for SMS, email, WhatsApp and push, where tenant isolation is enforced by PostgreSQL itself and new providers plug in without touching the core.",
@@ -346,7 +346,7 @@ export const projects: Project[] = [
   },
   {
     slug: "payments-platform",
-    title: "Real-time payments between banks and mobile networks",
+    title: "Real-time bank payments",
     kicker: "Payments · Cloud",
     summary:
       "Event-driven payment services that connect banks and mobile network operators — direct debits, merchant collections, fees and settlement reporting — run on Google Cloud.",
@@ -406,7 +406,7 @@ export const projects: Project[] = [
   },
   {
     slug: "au-innofest-platform",
-    title: "A bilingual events and accreditation platform",
+    title: "Events and QR-code entry",
     kicker: "Full-stack · Delivery",
     summary:
       "I designed, built and shipped the platform on my own in two months: programme, speakers, registration and QR-coded entry, in English and French, for a two-day international event.",
@@ -462,15 +462,14 @@ export const projects: Project[] = [
   },
 ];
 
-/** Products I run, shown as compact cards rather than full case studies. */
-export const products = [
+/** Personal projects, shown as compact cards rather than full case studies. */
+export const personalProjects = [
   {
     name: "RentFlow",
     tagline: "Multi-tenant rental management",
-    href: "https://umbatech.com/products/rental-management-system",
-    role: "Designed, built and run by me",
+    role: "Designed and built by me",
     points: [
-      "Shared-schema multi-tenancy with isolation enforced in the service layer; manages 10+ landlords.",
+      "Shared-schema multi-tenancy with isolation enforced in the service layer.",
       "A payment engine that records which month a payment covers separately from when it was paid.",
       "Docker Compose on a VPS behind Nginx and Let's Encrypt, deployed by GitLab CI.",
     ],
@@ -479,7 +478,6 @@ export const products = [
   {
     name: "SACCO system",
     tagline: "Core savings & credit system",
-    href: "https://umbatech.com/products/sacco-management-system",
     role: "Project lead and sole backend engineer",
     points: [
       "Replaced a spreadsheet process: members, share capital, savings, the loan lifecycle and financial reporting, with audit trails.",

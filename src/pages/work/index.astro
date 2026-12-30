@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { orderedProjects, products } from "../../data/projects";
+import { orderedProjects, personalProjects } from "../../data/projects";
 import { profile } from "../../data/profile";
+import Icon from "../../components/Icon.astro";
+import * as article from "../insights/keycloak-style-provider-spi.md";
 
 const description =
   "Engineering case studies by Nahabwe Brian: mobile-money payments, USSD channels, real-time bank and mobile-network payments, multi-tenant SaaS and legacy migration.";
@@ -35,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <h2 class="sr-only" id="cs-title">Case studies</h2>
       <ol class="cards" role="list">
         {orderedProjects.map((p, i) => (
-          <li style="display:grid">
+          <li class:list={{ "card-wide": i === 0, "card-last": i === orderedProjects.length - 1 }} style="display:grid">
             <a class="card" href={`/work/${p.slug}/`}>
               <div class="card-top"><span class="label">{pad(i + 1)} · {p.kicker}</span><span class="label">{p.period}</span></div>
               <h3>{p.title}</h3>
@@ -51,13 +53,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   <section class="tone-light sec" aria-labelledby="products-title">
     <div class="wrap">
-      <div class="sec-head"><div><span class="mono sec-idx">Products</span><h2 id="products-title">Products I run</h2></div><p>Designed, built and operated by me.</p></div>
+      <div class="sec-head"><div><span class="mono sec-idx">Projects</span><h2 id="products-title">Personal projects</h2></div><p>Systems I designed and built outside my day job.</p></div>
       <ul class="products" role="list">
-        {products.map((p) => (
+        {personalProjects.map((p) => (
           <li class="product">
             <div class="product-head">
               <h3>{p.name}</h3>
-              <a class="visit" href={p.href} target="_blank" rel="noopener">Visit<span class="sr-only"> {p.name} (opens in a new tab)</span>&nbsp;↗</a>
             </div>
             <p class="sub">{p.tagline} · {p.role}</p>
             <ul class="checks one-col">{p.points.map((pt) => <li>{pt}</li>)}</ul>
@@ -65,6 +66,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="tone-light tone-sunk sec" aria-labelledby="writing-title">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="mono sec-idx">Writing</span><h2 id="writing-title">From my notes</h2></div><p>{article.frontmatter.description}</p></div>
+      <a class="btn btn-ghost" href={article.url}>Read the article <Icon name="right" /></a>
     </div>
   </section>
 </BaseLayout>

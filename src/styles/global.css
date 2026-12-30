@@ -231,6 +231,7 @@ main:focus { outline: none; }
 .card .tags { margin-top: auto; gap: 0.35rem; }
 .card-link { font: 600 0.9375rem var(--f-body); color: var(--accent-text); }
 @container (min-width: 900px) { .card-wide { grid-column: span 2; } .card-wide h3 { font-size: 2.25rem; } }
+@container (min-width: 600px) { .card-last { grid-column: span 2; } }
 @container (min-width: 900px) {
   .card-feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 2.5rem; }
   .card-feature > * { grid-column: 2; }
@@ -365,7 +366,6 @@ main:focus { outline: none; }
 .product { border-top: 1px solid var(--ink); padding-top: 1.5rem; display: grid; gap: 0.75rem; align-content: start; }
 .product h3 { font: 600 1.5rem/1.15 var(--f-display); letter-spacing: -0.02em; }
 .product-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.product .visit { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.9375rem; color: var(--accent-text); }
 .product .sub { color: var(--ink-3); font-size: 0.9375rem; }
 
 /* long-form articles (Markdown) */

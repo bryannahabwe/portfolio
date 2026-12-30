@@ -77,16 +77,4 @@ export const credentials = [
     period: "Certificate",
     href: "https://app.amigoscode.com/courses/267273/certificate",
   },
-  {
-    title: "Intro to SQL",
-    org: "Kaggle",
-    period: "Certificate",
-    href: "https://www.kaggle.com/learn/certification/nahabwebrian/intro-to-sql",
-  },
-  {
-    title: "Intro to Programming (Python)",
-    org: "Kaggle",
-    period: "Certificate",
-    href: "https://www.kaggle.com/learn/certification/nahabwebrian/intro-to-programming",
-  },
 ] as const;

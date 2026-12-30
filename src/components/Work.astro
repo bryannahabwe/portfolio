@@ -27,7 +27,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </div>
           {c.shot === "umba" && (
             <div class="shot">
-              <Image src={umbaShot} widths={[400, 800]} sizes="(min-width: 900px) 380px, 90vw" alt="The public demo of the SACCO system" />
+              <Image src={umbaShot} widths={[480, 800, 1200]} sizes="(min-width: 900px) 560px, 90vw" alt="The public demo of the SACCO system" />
             </div>
           )}
           <h3>{c.title}</h3>
@@ -39,7 +39,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     </div>
     <p class="more">
       There's more: moving a staff console off a monolith, hardening a core investment platform, field data collection and approval-workflow automation.
-      <a class="link-u" href="/work/">All case studies</a> · <a class="link-u" href={cvHref} download>Download CV</a>
+      <a class="link-u" href="/work/">All case studies</a> · <a class="link-u" href="/insights/keycloak-style-provider-spi/">Read my article</a> · <a class="link-u" href={cvHref} download>Download CV</a>
     </p>
   </div>
 </section>
